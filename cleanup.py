@@ -27,7 +27,7 @@ def cleanup(max_photos: int = MAX_PHOTOS) -> None:
     # 1. 刪最舊的照片
     excess = len(photos) - max_photos
     if excess > 0:
-        for name in photos[:excess]:
+        for name in photos[:excess]: #前n個
             os.remove(os.path.join(SNAP_DIR, name))
         photos = photos[excess:]
         print(f"已刪除 {excess} 張照片")
@@ -39,7 +39,7 @@ def cleanup(max_photos: int = MAX_PHOTOS) -> None:
             lines = f.read().splitlines()
         kept = [line for line in lines if line.strip() in remaining]
         with open(LOG_FILE, "w", encoding="utf-8") as f:
-            for line in kept:
+            for line in reversed(kept):
                 f.write(line + "\n")
 
 
